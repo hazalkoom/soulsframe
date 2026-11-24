@@ -119,9 +119,9 @@ ConfigParseResult parse_config_toml(std::string_view toml_text) {
     return out;
   }
 
-  constexpr std::array<std::string_view, 10> kRootKeys = {
-      "general",  "present",    "modules",  "probe",   "particles",
-      "upscaler", "fps_unlock", "textures", "overlay", "hotkeys"};
+  constexpr std::array<std::string_view, 11> kRootKeys = {
+      "general",    "present",  "modules", "probe",   "particles", "upscaler",
+      "fps_unlock", "textures", "overlay", "hotkeys", "lab"};
   warn_unknown_keys(root, "", kRootKeys, out.warnings);
 
   if (auto* gen = root["general"].as_table()) {
@@ -164,9 +164,9 @@ ConfigParseResult parse_config_toml(std::string_view toml_text) {
   }
 
   if (auto* mods = root["modules"].as_table()) {
-    constexpr std::array<std::string_view, 8> kModKeys = {
-        "frame_telemetry", "presentation", "probe_tracer", "particles",
-        "upscaler",        "fps_unlock",   "textures",     "overlay"};
+    constexpr std::array<std::string_view, 9> kModKeys = {
+        "frame_telemetry", "presentation", "probe_tracer", "particles",  "upscaler",
+        "fps_unlock",      "textures",     "overlay",      "lab_capture"};
     warn_unknown_keys(*mods, "modules.", kModKeys, out.warnings);
 
     read_bool_key(*mods, "frame_telemetry", "modules.frame_telemetry",
@@ -182,6 +182,8 @@ ConfigParseResult parse_config_toml(std::string_view toml_text) {
                   out.warnings);
     read_bool_key(*mods, "textures", "modules.textures", out.config.modules.textures, out.warnings);
     read_bool_key(*mods, "overlay", "modules.overlay", out.config.modules.overlay, out.warnings);
+    read_bool_key(*mods, "lab_capture", "modules.lab_capture", out.config.modules.lab_capture,
+                  out.warnings);
   }
 
   if (auto* part = root["particles"].as_table()) {
@@ -332,6 +334,19 @@ ConfigParseResult parse_config_toml(std::string_view toml_text) {
                        out.warnings);
     read_safe_filename(*prb, "dump_file", "probe.dump_file", out.config.probe.dump_file,
                        out.warnings);
+  }
+
+  if (auto* lb = root["lab"].as_table()) {
+    constexpr std::array<std::string_view, 4> kLabKeys = {"output_file", "capture_frames",
+                                                          "gpu_timing", "dump_frame"};
+    warn_unknown_keys(*lb, "lab.", kLabKeys, out.warnings);
+    read_safe_filename(*lb, "output_file", "lab.output_file", out.config.lab.output_file,
+                       out.warnings);
+    read_clamped_u32(*lb, "capture_frames", "lab.capture_frames", 0U, 108000U,
+                     out.config.lab.capture_frames, out.warnings);
+    read_bool_key(*lb, "gpu_timing", "lab.gpu_timing", out.config.lab.gpu_timing, out.warnings);
+    read_clamped_u32(*lb, "dump_frame", "lab.dump_frame", 0U, 108000U, out.config.lab.dump_frame,
+                     out.warnings);
   }
 
   return out;

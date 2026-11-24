@@ -44,6 +44,7 @@ struct Config {
     bool fps_unlock = false;
     bool textures = false;
     bool overlay = false;
+    bool lab_capture = false;
   } modules;
 
   /// Milestone 6 particle pass mitigation and overdraw budget settings.
@@ -145,6 +146,21 @@ struct Config {
     /// Toggle M5 frame-rate cap (`present.max_fps`) live during gameplay (default "F12").
     std::string toggle_frame_cap = "F12";
   } hotkeys;
+
+  /// Lab capture & frame-dump settings (`[modules] lab_capture`, PLAN-v3 §6.2).
+  struct Lab {
+    /// Output JSONL filename written alongside `dinput8.dll`.
+    std::string output_file = "soulsframe_lab.jsonl";
+
+    /// Maximum frames to capture (`0` = unlimited until shutdown, clamped to [0, 108000]).
+    uint32_t capture_frames = 0;
+
+    /// Measure late-readback GPU frame time via D3D11 timestamp queries.
+    bool gpu_timing = true;
+
+    /// Dump a backbuffer PNG at this 1-based frame index (`0` = disabled, clamped to [0, 108000]).
+    uint32_t dump_frame = 0;
+  } lab;
 
   /// Settings for `SF_PROBE` draw-call and pass JSONL capture builds.
   struct Probe {

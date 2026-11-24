@@ -78,6 +78,7 @@ if(NOT SF_HOST_ONLY)
     src/core/log.cpp
     src/core/proxy_dinput8.cpp
     src/core/win_helpers.cpp
+    src/gfx/d3d11/lab_module.cpp
     src/gfx/d3d11/overlay_module.cpp
     src/gfx/d3d11/particle_module.cpp
     src/gfx/d3d11/presentation_module.cpp

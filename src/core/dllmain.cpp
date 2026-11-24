@@ -9,6 +9,7 @@
 #include "core/version.h"
 #include "core/win_helpers.h"
 #include "games/ds3/profile.h"
+#include "gfx/d3d11/lab_module.h"
 #include "gfx/d3d11/overlay_module.h"
 #include "gfx/d3d11/particle_module.h"
 #include "gfx/d3d11/presentation_module.h"
@@ -34,7 +35,7 @@ public:
   bool is_enabled(const sf::Config& cfg) const override {
     return cfg.modules.frame_telemetry || cfg.modules.presentation || cfg.modules.particles ||
            cfg.modules.upscaler || cfg.modules.fps_unlock || cfg.modules.probe_tracer ||
-           cfg.modules.overlay;
+           cfg.modules.overlay || cfg.modules.lab_capture;
   }
   bool init(const sf::GameProfile&, const sf::Config& cfg) override {
     return sf::gfx::install_swapchain_hooks(&g_registry, cfg.modules.frame_telemetry);
@@ -116,6 +117,7 @@ DWORD WINAPI init_thread(LPVOID) {
   g_registry.register_module(std::make_unique<sf::timing::FpsUnlockModule>());
   g_registry.register_module(std::make_unique<sf::gfx::TextureModule>(sf::log::module_dir(g_self)));
   g_registry.register_module(std::make_unique<sf::gfx::OverlayModule>());
+  g_registry.register_module(std::make_unique<sf::gfx::LabModule>(sf::log::module_dir(g_self)));
 #ifdef SF_PROBE
   g_registry.register_module(
       std::make_unique<sf::probe::ProbeModule>(sf::log::module_dir(g_self), exe_sha));

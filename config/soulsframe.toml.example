@@ -22,6 +22,7 @@ upscaler = false
 fps_unlock = false
 textures = false
 overlay = false
+lab_capture = false
 
 [particles]
 # M6 particle overdraw mitigation: "auto", "throttle", or "half_res"
@@ -69,6 +70,13 @@ toggle_mod = "F10"
 toggle_upscaler = "F11"
 toggle_particles = "F8"
 toggle_frame_cap = "F12"
+
+[lab]
+# Release-safe Capture Schema v1 JSONL logger (PLAN-v3 sec 6.2).
+output_file = "soulsframe_lab.jsonl"
+capture_frames = 0
+gpu_timing = true
+dump_frame = 0
 
 [probe]
 # Only used in SF_PROBE builds when modules.probe_tracer = true.
