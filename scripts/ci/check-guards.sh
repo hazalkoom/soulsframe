@@ -44,6 +44,10 @@ pure_files=(
   src/gfx/fx/hud_overlay.cpp
   src/hooks/sigscan.h
   src/hooks/sigscan.cpp
+  src/lab/capture_schema.h
+  src/lab/capture_schema.cpp
+  src/lab/spike_classifier.h
+  src/lab/spike_classifier.cpp
   src/probe/gpu_join.h
   src/probe/gpu_join.cpp
   src/probe/jsonl_writer.h

@@ -10,6 +10,7 @@ add_executable(soulsframe_unit_tests
   test_gpu_timing.cpp
   test_hud_overlay.cpp
   test_jsonl_writer.cpp
+  test_lab_classifier.cpp
   test_module_registry.cpp
   test_offline_guard.cpp
   test_particles.cpp

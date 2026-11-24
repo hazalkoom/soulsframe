@@ -35,6 +35,8 @@ add_library(soulsframe_core STATIC
   src/gfx/fx/fsr1_math.cpp
   src/gfx/fx/hud_overlay.cpp
   src/hooks/sigscan.cpp
+  src/lab/capture_schema.cpp
+  src/lab/spike_classifier.cpp
   src/tex/content_hash.cpp
   src/tex/texture_pack.cpp
   src/timing/fixed_step.cpp

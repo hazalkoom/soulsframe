@@ -119,6 +119,8 @@ jobs:
             src/gfx/fx/fsr1_math.cpp \
             src/gfx/fx/hud_overlay.cpp \
             src/hooks/sigscan.cpp \
+            src/lab/capture_schema.cpp \
+            src/lab/spike_classifier.cpp \
             src/probe/gpu_join.cpp \
             src/probe/jsonl_writer.cpp \
             src/probe/pe_dump.cpp \
@@ -157,6 +159,8 @@ jobs:
             src/gfx/fx/fsr1_math.cpp \
             src/gfx/fx/hud_overlay.cpp \
             src/hooks/sigscan.cpp \
+            src/lab/capture_schema.cpp \
+            src/lab/spike_classifier.cpp \
             src/probe/gpu_join.cpp \
             src/probe/jsonl_writer.cpp \
             src/probe/pe_dump.cpp \
