@@ -12,3 +12,4 @@ Status vocabulary: `effective` | `no effect` | `regression` | `scaffolding` | `u
 | `FpsUnlock` | `scaffolding` | `src/timing/fps_unlock_module.cpp:37-42`, `re/db/builds.json`, `re/db/ds3_sigs.toml`; empty signature DB, `on_present` only advances internal counters in dry-run mode. |
 | `Textures` | `unverified` | `src/gfx/d3d11/texture_module.cpp`, `src/tex/texture_pack.cpp`; Wine smoke-tested with synthetic DDS, no real DS3 pack benchmark. |
 | `Overlay` | `unverified` | `src/gfx/d3d11/overlay_module.cpp`, `src/gfx/fx/hud_overlay.cpp`; Wine smoke-tested, post-fix real Windows DS3 re-test pending. |
+| `LabCapture` | `unverified` | `src/gfx/d3d11/lab_module.cpp`, `src/lab/{capture_schema,spike_classifier}.cpp`; unit-tested + Wine cross-compiled; P0 real DS3 captures pending. |
