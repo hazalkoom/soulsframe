@@ -47,6 +47,9 @@ python3 tools/py/analyze_capture.py --self-test
 python3 tools/py/plot_gpu_passes.py --self-test
 python3 tools/py/bake_textures.py --self-test
 python3 tools/py/inspect_log.py --self-test
+python3 tools/py/classify_spikes.py --self-test
+python3 tools/py/ab_compare.py --self-test
+python3 tools/py/quality_diff.py --self-test
 
 if [ "$MODE" = "full" ]; then
   echo "[4/6] Running clang-format check and win64 cross-compile inside sf-build..."
