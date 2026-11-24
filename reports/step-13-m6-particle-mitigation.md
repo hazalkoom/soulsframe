@@ -1,5 +1,7 @@
 # Step 13 — Milestone 6: Particle Mitigation (`ParticleModule` & `ParticlePassPolicy`)
 
+> **Status:** `scaffolding` — `finish_d3d11_draw()` and `half_res` viewport scaling are no-ops; DS3 particle detection heuristics are unvalidated against real captures.
+
 ## Summary
 
 Implemented Milestone 6 (Particle mitigation) across pure Linux-tested DS3 heuristics and the D3D11/MinHook runtime layer, guarded behind `[modules] particles = false` and `[particles]`.

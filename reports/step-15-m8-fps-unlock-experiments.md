@@ -1,5 +1,7 @@
 # Step 15 — Milestone 8: FPS Unlock Experiments & Fixed-Step Accumulator
 
+> **Status:** `scaffolding` — `re/db/builds.json` and `re/db/ds3_sigs.toml` are empty, so `FpsUnlockModule` runs dry-run only and never modifies DS3's clock.
+
 ## Summary
 
 Implemented Milestone 8 (`FpsUnlockModule` + pure `FixedStepStepper` accumulator + M8 experiment log), decoupling high-refresh rendering from DS3's 60 Hz simulation loop behind `[modules] fps_unlock = false` and `[fps_unlock]`.

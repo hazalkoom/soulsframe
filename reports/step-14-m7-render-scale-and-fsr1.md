@@ -1,5 +1,7 @@
 # Step 14 — Milestone 7: Render Scale & FSR 1 Spatial Upscaler
 
+> **Status:** `regression` — `UpscalerModule` runs an extra full-res RCAS sharpen pass with `easu_con0..3` unread and no render-scale reduction; v1.0.0 test showed no FPS gain.
+
 ## Summary
 
 Implemented Milestone 7 (`UpscalerModule` + pure FSR 1 math), enabling configurable spatial upscaling presets and RCAS sharpening behind `[modules] upscaler = false` and `[upscaler]`.

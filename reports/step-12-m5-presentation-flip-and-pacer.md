@@ -1,5 +1,7 @@
 # Step 12 — Milestone 5: Presentation Flip-Model & Hybrid Frame Pacer
 
+> **Status:** `unverified` — Wine smoke-tested only; no real DS3 `bench/` capture report and `FramePacer` spin-wait cost on 2–4 core CPUs is unmeasured.
+
 ## Summary
 
 Implemented Milestone 5 (Presentation fixes) with strict layering between pure Linux-tested presentation logic and the Win32/DXGI hook implementation, wired into `dinput8.dll` behind the `[modules] presentation` and `[present]` kill switches.

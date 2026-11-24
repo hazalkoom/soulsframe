@@ -1,5 +1,7 @@
 # Step 19 — Merge `feat/oc-tasks`, Fix CI Failures, and Add In-Game FPS Viewer & Hotkeys
 
+> **Status:** `unverified` — Wine smoke-tested; post-fix real Windows DS3 verification and overhead `bench/` measurements are pending.
+
 ## Summary
 
 Merged OpenCode's QA/fuzzing/benchmarking branch (`feat/oc-tasks` @ `8dc0600`), fixed both failing GitHub Actions `ci.yml` jobs (`docs` markdownlint and `wine-smoke` `d3dcompiler` `FreeLibrary` use-after-unload crash), and implemented the requested in-game FPS viewer + live keyboard hotkeys (`OverlayModule`).

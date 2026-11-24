@@ -28,6 +28,11 @@ compile_commands.json
 .ninja_deps
 .ninja_log
 
+# Python bytecode
+__pycache__/
+tools/py/__pycache__/
+*.pyc
+
 # IDE & OS
 .idea/
 .vscode/

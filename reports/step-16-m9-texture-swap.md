@@ -1,5 +1,7 @@
 # Step 16 — M9 texture-pack swap & offline bake
 
+> **Status:** `unverified` — Wine smoke-tested with a synthetic 1-texture testbed; no real DS3 `bench/` report exists.
+
 ## What was built
 
 - **Pure core `src/tex/texture_pack.{h,cpp}`** (Linux-tested, guard-listed): DXGI format

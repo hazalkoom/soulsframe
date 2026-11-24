@@ -1,8 +1,10 @@
 # DS3 High-Framerate / FPS Unlock Experiments (`M8`)
 
-## 1. Why Dark Souls III Breaks Above 60 Hz
+> **HYPOTHESIS ONLY (UNVERIFIED):** The 10 subsystem coupling points and strategy outcomes below have not been verified against a real `DarkSoulsIII.exe` SHA-256 build or runtime capture (`re/db/builds.json` and `re/db/ds3_sigs.toml` are empty).
 
-Dark Souls III couples simulation subsystems to a canonical `60 Hz` (`16.667 ms`) step. Raising presentation frame rates naively without decoupling or verifying engine subsystems introduces known gameplay regressions across 10 primary coupling points:
+## 1. Hypothesized Coupling Points Above 60 Hz
+
+Dark Souls III is hypothesized to couple simulation subsystems to a canonical `60 Hz` (`16.667 ms`) step. Raising presentation frame rates without decoupling or verifying engine subsystems is hypothesized to cause regressions across 10 primary areas:
 
 | # | Subsystem | Failure Mode Under Naive >60 Hz Delta Override |
 |---|---|---|
