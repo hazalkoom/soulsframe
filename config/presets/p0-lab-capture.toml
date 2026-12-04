@@ -1,0 +1,33 @@
+# SoulsFrame P0 Lab Capture preset (diagnostic telemetry + reference frame PNG)
+# Copy next to DarkSoulsIII.exe / dinput8.dll as "soulsframe.toml",
+# then set offline_acknowledged = true before launching Offline Mode.
+
+[general]
+# REQUIRED: SoulsFrame is offline-only. Using DLL hooks online risks account bans.
+# Set to true to confirm you are launching Dark Souls III offline.
+offline_acknowledged = false
+mod_enabled = true
+log_level = "info"
+
+[present]
+mode = "game"
+max_fps = 0
+
+[modules]
+frame_telemetry = true
+presentation = false
+probe_tracer = false
+particles = false
+upscaler = false
+fps_unlock = false
+textures = false
+overlay = false
+lab_capture = true
+
+[lab]
+# Release-safe Capture Schema v1 JSONL logger (PLAN-v3 sec 6.2).
+output_file = "soulsframe_lab.jsonl"
+capture_frames = 0
+gpu_timing = true
+# Automatically dumps a reference PNG at frame 300 next to dinput8.dll.
+dump_frame = 300

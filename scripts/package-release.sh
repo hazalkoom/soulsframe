@@ -29,6 +29,7 @@ package_variant() {
   cp "$dll_path" "${stage_dir}/dinput8.dll"
   cp "config/soulsframe.toml.example" "${stage_dir}/soulsframe.toml"
   cp "config/README-INSTALL.txt" "${stage_dir}/README.txt"
+  cp "config/collect-capture.bat" "${stage_dir}/collect-capture.bat"
   cp config/presets/*.toml "${stage_dir}/presets/"
   cp "LICENSE" "THIRD_PARTY_LICENSES.txt" "${stage_dir}/"
 
@@ -41,7 +42,7 @@ package_variant() {
   zip_abs="$(cd "$OUT_DIR" && pwd)/${pkg_name}.zip"
   (
     cd "$stage_dir"
-    sha256sum dinput8.dll soulsframe.toml README.txt > SHA256SUMS.txt
+    sha256sum dinput8.dll soulsframe.toml README.txt collect-capture.bat > SHA256SUMS.txt
     zip -r "$zip_abs" . >/dev/null
   )
   echo "Packaged: $zip_path"

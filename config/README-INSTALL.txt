@@ -84,3 +84,31 @@ Open soulsframe.toml in Notepad to change:
   - [hotkeys] change any key to F1-F12, Insert, Delete, Home, End,
     PageUp, PageDown, Pause, ScrollLock, Numpad0-9, or "none"
   - Disable Steam Overlay / RTSS / ReShade if you notice hook conflicts.
+
+
+----------------------------------------------------------------------
+MANUAL TESTING & LOG / PICTURE CAPTURE (P0)
+----------------------------------------------------------------------
+
+To record frame-time logs and screenshots while testing manually:
+
+1. Copy presets\p0-lab-capture.toml next to DarkSoulsIII.exe and rename
+   it to soulsframe.toml (replacing the default file).
+
+2. Open soulsframe.toml in Notepad and set:
+     offline_acknowledged = true
+   Save and close.
+
+3. Play Dark Souls III in Offline Mode.
+   - Frame telemetry is written to soulsframe_lab.jsonl and runtime
+     logs to soulsframe.log.
+   - Frame 300 is automatically saved as a reference PNG in the Game
+     folder. Any extra PNG or JPG screenshots you place in the Game
+     folder will also be collected.
+
+4. After closing the game, double-click collect-capture.bat in the
+   Game folder and enter a short scene label (e.g. firelink, highwall).
+   It bundles soulsframe.log, soulsframe_lab.jsonl, soulsframe.toml,
+   your PNG/JPG pictures, and sysinfo.txt into:
+     captures\<scene>_<timestamp>\
+
